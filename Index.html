@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudiante diseño grafico(principiante)</title>
+    <link rel="shortcut icon" href="/images/banner.jfif" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ─── IMPORTS ─────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Pixelify+Sans:wght@400;700&display=swap');
+
+/* ─── TOKENS ──────────────────────────────────────────────── */
+:root {
+  --bg:        #0d0d1a;
+  --surface:   #131320;
+  --card:      #18182a;
+  --border:    rgba(127, 111, 255, 0.25);
+  --border-h:  #7f6fff;
+  --accent1:   #a78bfa;
+  --accent2:   #f472b6;
+  --text:      #e2deff;
+  --muted:     #8b80c0;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'VT323', monospace;
+}
+
+/* ─── RESET ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* scanlines */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.07) 2px,
+    rgba(0,0,0,0.07) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+/* ─── HEADER / NAV ────────────────────────────────────────── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 13, 26, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+  padding: 0.9rem 2rem;
+}
+
+nav ul li a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+nav ul li a:hover { color: var(--accent2); }
+
+/* ─── MAIN WRAPPER ────────────────────────────────────────── */
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+
+section {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+section:last-child { border-bottom: none; }
+
+/* shared section header */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: var(--accent2);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* ─── HERO  #Casa ─────────────────────────────────────────── */
+#Casa {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-top: clamp(4.5rem, 10vw, 7rem);
+  position: relative;
+}
+
+#Casa::after {
+  content: '// PORTFOLIO_v1.0\A// STATUS: ONLINE';
+  white-space: pre;
+  position: absolute;
+  top: clamp(4.5rem, 10vw, 7rem);
+  right: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--accent1);
+  opacity: 0.35;
+  text-align: right;
+  line-height: 1.6;
+}
+
+#Casa p:first-child {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: var(--accent2);
+}
+
+#Casa h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5.5vw, 52px);
+  line-height: 1.05;
+  color: var(--text);
+  max-width: 640px;
+}
+
+#Casa p:nth-child(3) {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 50ch;
+  line-height: 1.75;
+}
+
+#Casa button {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--bg);
+  background: var(--accent1);
+  border: none;
+  padding: 3px 22px 5px;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  transition: background 0.15s;
+}
+
+#Casa button:hover { background: var(--accent2); }
+
+/* ─── SOBRE MÍ  #SobreMi ──────────────────────────────────── */
+#SobreMi h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#SobreMi h2::before { content: '// 01'; font-size: 14px; color: var(--accent2); letter-spacing: 3px; }
+#SobreMi h2::after  { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, var(--border-h), transparent); }
+
+#SobreMi p {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 62ch;
+  line-height: 1.85;
+  margin-bottom: 0.85rem;
+}
+#SobreMi p:last-child { margin-bottom: 0; }
+
+/* ─── PROYECTOS  #proyectos ───────────────────────────────── */
+#proyectos h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#proyectos h1::before { content: '// 02'; font-size: 14px; color: var(--accent2); letter-spacing: 3px; }
+#proyectos h1::after  { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, var(--border-h), transparent); }
+
+/* filter nav */
+.indetificador {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.indetificador a {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid rgba(127,111,255,0.3);
+  padding: 4px 14px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.indetificador a:hover,
+.indetificador a.activo {
+  color: var(--accent1);
+  border-color: var(--accent1);
+}
+
+/* grid */
+.contenedor.proyectos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* ─── CARDS ───────────────────────────────────────────────── */
+.Tarjeta {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.2s, transform 0.2s;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+.Tarjeta:hover {
+  border-color: var(--border-h);
+  transform: translateY(-4px);
+}
+
+/* top stripe */
+.Tarjeta::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+}
+
+/* cut corner fill */
+.Tarjeta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  z-index: 1;
+}
+
+/* ─── CARD IMAGE ──────────────────────────────────────────── */
+.card-body img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-body {
+  position: relative;
+}
+
+.n3 .card-body::before {
+  content: '[ NO IMAGE YET ]';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: var(--accent1);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.card-body {
+  padding: 20px 20px 26px;
+}
+
+/* badges */
+.card-body span {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.escolar2 { color: var(--accent1); }
+.personal1,
+.personal2 { color: var(--accent2); }
+
+.card-body h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.card-body p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ─── CONTACTO  #Contacto ─────────────────────────────────── */
+#Contacto h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#Contacto h2::before { content: '// 03'; font-size: 14px; color: var(--accent2); letter-spacing: 3px; }
+#Contacto h2::after  { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, var(--border-h), transparent); }
+
+#Contacto p { font-size: 12px; color: var(--muted); }
+
+#Contacto a {
+  color: var(--accent1);
+  border-bottom: 1px solid rgba(167,139,250,0.4);
+  transition: border-color 0.15s;
+}
+#Contacto a:hover { border-color: var(--accent1); }
+
+/* ─── FOOTER ──────────────────────────────────────────────── */
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1.25rem, 5vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.iconos {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.iconos a img {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(0.45);
+  transition: filter 0.15s;
+}
+
+.iconos a:hover img {
+  filter: brightness(0) invert(0.6) sepia(1) hue-rotate(220deg) saturate(3);
+}
+
+footer p {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  nav ul { gap: 1.1rem; padding: 0.8rem 1rem; }
+  nav ul li a { font-size: 10px; }
+  .contenedor.proyectos { grid-template-columns: 1fr; }
+  footer { flex-direction: column; align-items: flex-start; }
+  #Casa::after { display: none; }
+}
+
+/* ─── REDUCED MOTION ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+  </style>
+
+</head>
+<body>
+<header>
+    <nav>
+        <ul>
+            <li><a href="#Casa">Home</a></li>
+            <li><a href="#SobreMi">About</a></li>
+            <li><a href="#proyectos">Projects</a></li>
+            <li><a href="#Contacto">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <section id="Casa">
+        <p>Hola a mi portafolio</p>
+        <h1>MI NOMBRE ES LARA EUNICES GUZMAN MORENO</h1>
+        <p>Soy estudiante del colegio tecnico IPET N°57 COMODORO RIVADAVIA, soy un apasionada al desarrollo del diseño web.
+            Estoy cursando mi penultimo año en la especialidad de Programación.
+        </p>
+    
+     <button>APRETAME¡</button>
+</section>
+</main>
+<main>
+    <section id="SobreMi">
+        <h2>Sobre mí</h2>
+        <p>Me apasiona el diseño y el atractivo visual de las páginas web, especialmente en el mundo de los frameworks,
+             donde los colores y las animaciones —funcionales y no funcionales— se complementan para crear webs visualmente únicas y atractivas.
+            Desde muy pequeña me sentí atraída por el arte,
+            y todo lo que sé lo aprendí de forma autodidacta. Mis hobbies giran en torno al dibujo y a la ilustración,
+            tanto tradicional como digital, inspirándome principalmente en el semi realismo y el manga/anime, 
+            entre otros estilos que también influyen en mi forma de ver y pensar el diseño.
+            Al terminar la secundaria voy a hacer diseño grafico :3</p>
+
+        <p>Actualmente me estoy adentrando en el mundo del desarrollo web a través de la escuela,
+             donde aprendo HTML, CSS, JavaScript y Bootstrap mediante pequeños proyectos.
+             También complemento ese aprendizaje con tutoriales y mucha práctica propia,
+             porque siento que es la mejor forma de ir agarrándole la mano a todo esto.</p>
+    </section>
+</main>
+<main>
+  <section id="proyectos">
+ 
+    <h1>Proyectos</h1>
+
+    <nav class="indetificador">
+      <a href="#proyectos" class="activo">Todos</a>
+      <a href="#proyectos-escolares">Escolares</a>
+      <a href="#proyectos-personales">Personales</a>
+    </nav>
+ 
+    <div class="contenedor proyectos">
+ 
+      <a id="proyectos-escolares" class="Tarjeta n1">
+        <div class="card-body">
+          <span class="escolar2">Escolar</span>
+          <img src="/images/proyecto hotel.png" alt="Reservacion Hotelera">
+          <h2>Reservacion Hotelera</h2>
+          <p>Desarrollo de un sistema de reservación para un hotel(ficticio).</p>
+        </div>
+      </a>
+
+      <a id="proyectos-personales" class="Tarjeta n2">
+        <div class="card-body">
+          <span class="personal1">Personal</span>
+          <img src="/images/web de comisiones de dibujo.png" alt="Pagina Web de comisiones de dibujo">
+          <h2>Pagina Web de comisiones de dibujo</h2>
+          <p>Esta es una página web para vender mis comisiones de dibujo.</p>
+        </div>
+      </a>
+ 
+      <a id="proyectos-personales" class="Tarjeta n3">
+        <div class="card-body">
+          <span class="personal2">Personal</span>
+          <img src="/images/proyecto ropa.svg" alt="Tienda de Ropa">          
+          <h2>Tienda de Ropa(en progreso...)</h2>
+          <p>No esta del todo terminada.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+<main>
+    <section id="Contacto">
+            <h2>Contacto</h2>
+            <p>Si deseas contactarme, puedes enviarme un correo al gmail: <a href="mailto:laraeguzmanm@gmail.com">laraeguzmanm@gmail.com</a></p>
+
+        </section>
+    </main>
+<footer>
+    <div class="iconos">
+        <a href="https://www.linkedin.com/in/laraguzman" target="_blank"><img src="/images/linkedin.png" alt="LinkedIn"></a>
+        <a href="https://www.github.com/LaraGuzmanMoreno" target="_blank"><img src="/images/github.png" alt="GitHub"></a>
+    </div>
+    <p>&copy; 2024 My first Portfolio.</p>
+</footer>
+
+</body>
+
+</html>
